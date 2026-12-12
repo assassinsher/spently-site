@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Track spending, plan for payday and manage accounts offline with Spently for Android.">
+<title>Spently — Offline expense tracker for Android</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 78% 40%,#11394e 0,transparent 43%),#080f1d;color:#f5f9ff;font:16px/1.55 system-ui,sans-serif}
+header,main,footer{width:min(1100px,90%);margin:auto}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:26px 0;border-bottom:1px solid #ffffff1c}
+.logo{display:flex;align-items:center;gap:11px;font-size:24px;font-weight:750;letter-spacing:-1px}
+.logo i{background:#82e7ec;color:#092032;width:32px;text-align:center;border-radius:8px;font:bold 25px/34px system-ui;transform:rotate(-7deg)}
+a{color:inherit;text-decoration:none}
+main{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding:60px 0 80px}
+small,footer,p{color:#abbdd2}
+small{font-size:13px}
+em{font-style:normal;color:#83e7ed}
+h1{font-size:clamp(46px,6vw,82px);line-height:1.03;letter-spacing:-.065em;margin:23px 0}
+p{max-width:440px;font-size:19px;margin:0 0 32px}
+button{color:inherit;background:none;border:0;font:inherit;cursor:pointer}
+button:hover,a:hover{color:#83e7ed}
+nav{justify-content:start;flex-wrap:wrap;gap:6px}
+nav button{padding:10px 14px;border:1px solid #344358;border-radius:24px;font-size:14px}
+button[aria-pressed=true]{background:#85e5f0;color:#091a2c;border-color:transparent}
+#hint{margin:18px 0 0;font-size:15px;min-height:70px}
+aside{width:min(340px,100%);margin:auto;background:#0a1424;border:6px solid #253548;box-shadow:0 0 0 1px #647083,0 25px 60px #0007;border-radius:42px;padding:18px;min-height:585px}
+.camera{margin:0 auto 22px;background:#03070c;border-radius:30px;width:85px;height:17px}
+h2{margin:0 0 17px;letter-spacing:-1px}
+.hero{padding:20px;background:linear-gradient(135deg,#12243a,#17384a);border:1px solid #345269;border-radius:18px}
+strong{display:block;font-size:31px;letter-spacing:-1.4px;margin:3px 0 14px}
+progress{accent-color:#7ce6ee;width:100%;height:10px;display:block;margin-bottom:8px}
+.row{border-bottom:1px solid #233145;padding:15px 0;font-size:14px}
+.row i{font-style:normal;background:#1c3443;border-radius:12px;font-size:19px;padding:8px}
+.row span{flex:1;font-weight:600}
+.row small{display:block;font-weight:400}
+.row b{font-variant-numeric:tabular-nums}
+h3{font-size:16px;margin:23px 0 0}
+aside nav{margin-top:22px;justify-content:space-between}
+aside button{font-size:11px;padding:10px 3px;border:none}
+footer{padding:24px 0;border-top:1px solid #ffffff1c;font-size:13px;flex-wrap:wrap}
+@media(max-width:840px){main{grid-template-columns:1fr;gap:20px;padding:40px 0}section{max-width:530px;margin:auto}h1{font-size:clamp(44px,10vw,68px)}nav button{padding:10px;font-size:13px}p{font-size:17px}header{padding:18px 0}}
+</style>
+<header><div class="logo"><i>S</i>Spently</div><small>Android &nbsp; <em>● Beta</em></small></header>
+<main>
+<section>
+<small>OFFLINE EXPENSE TRACKER</small>
+<h1>See what’s left<br><em>until payday.</em></h1>
+<p>Log everyday purchases, set money aside for bills and see what you can spend each day. Your ledger stays on your phone.</p>
+<nav aria-label="Explore the app"></nav>
+<p id="hint" aria-live="polite"></p>
+</section>
+<aside aria-label="Interactive preview using fictional data">
+<div class="camera"></div>
+<div id="screen"></div>
+<nav aria-label="Preview screens"></nav>
+</aside>
+</main>
+<footer><span>Spently · English &amp; العربية · No sign-up required</span><span>Interactive preview with sample data</span></footer>
+<script>
+const screens=[
+ ['Today','Check your daily allowance and see the purchases behind today’s total.','Spent today','AED 84.50',62,'62% of monthly budget used','Recent activity',[['🛒','Groceries','Market','−54.50'],['☕','Dining','Coffee','−12.00'],['🚕','Transport','Taxi','−18.00']]],
+ ['Transactions','Find a purchase by merchant, category or tag. Split an expense or link a refund to its original entry.','Net this month','AED 3,900',62,'AED 3,100 spent of AED 5,000','Latest entries',[['🛒','Market','Groceries','−54.50'],['☕','Coffee','Dining','−12.00'],['🚕','Taxi','Transport','−18.00']]],
+ ['Plan','Divide available cash by the days until payday. Bills and reserved savings come out first.','Daily allowance','AED 150',50,'AED 3,000 available for 20 days','How it adds up',[['👛','Cash and bank','Spendable accounts','6,500'],['📅','Upcoming bills','Before payday','−2,000'],['🔒','Reserved','Set aside','−1,500']]],
+ ['Accounts','Track cash, bank accounts, digital wallets and cards. Transfers stay out of your spending totals.','Cash and bank','AED 6,500',80,'80% of travel savings goal reached','Balances in AED',[['👛','Cash','Everyday','500'],['🏦','Bank','Current account','6,000'],['✈️','Travel','Savings goal','800 / 1,000']]]
+];
+function selectScreen(index){
+ const [name,hint,label,value,percent,caption,heading,items]=screens[index];
+ document.querySelector('#hint').textContent=hint;
+ document.querySelector('#screen').innerHTML=`<h2>${name}</h2><div class="hero"><small>${label}</small><strong>${value}</strong><progress aria-label="${caption}" max="100" value="${percent}"></progress><small>${caption}</small></div><h3>${heading}</h3>`+items.map(([icon,title,detail,sum])=>`<div class="row"><i aria-hidden="true">${icon}</i><span>${title}<small>${detail}</small></span><b>${sum}</b></div>`).join('');
+ document.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',button.textContent===name));
+}
+document.querySelectorAll('nav').forEach(nav=>screens.forEach(([name],index)=>{
+ const button=document.createElement('button');
+ button.textContent=name;
+ button.onclick=()=>selectScreen(index);
+ nav.append(button);
+}));
+selectScreen(0);
+</script>
+</html>
