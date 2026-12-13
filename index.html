@@ -1,103 +1,121 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Track spending, plan for payday and manage accounts offline with Ledgance for Android.">
-<title>Ledgance — Offline expense tracker for Android</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22360%22%20viewBox%3D%220%200%20360%20360%22%3E%0A%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22stem%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2295%22%20y1%3D%22210%22%20x2%3D%22200%22%20y2%3D%2210%22%3E%3Cstop%20stop-color%3D%22%2323353b%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%235e7a65%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2399ab90%22%2F%3E%3C%2FlinearGradient%3E%0A%3ClinearGradient%20id%3D%22loop%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2240%22%20y1%3D%22260%22%20x2%3D%22309%22%20y2%3D%22200%22%3E%3Cstop%20stop-color%3D%22%2323353b%22%2F%3E%3Cstop%20offset%3D%22.49%22%20stop-color%3D%22%235e7a65%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ddcaaa%22%2F%3E%3C%2FlinearGradient%3E%0A%3C%2Fdefs%3E%0A%0A%3Cg%20fill%3D%22none%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20transform%3D%22translate(180%20180)%20scale(1)%20translate(-171%20-150)%22%3E%0A%3Cpath%20stroke%3D%22url(%23stem)%22%20d%3D%22M73%20214%20L132%2036%20C144%20-1%20198%2011%20187%2049%20L139%20194%22%2F%3E%0A%3Cpath%20stroke%3D%22url(%23loop)%22%20d%3D%22M139%20194%20C191%20217%20235%20248%20275%20243%20C354%20234%20337%20120%20258%20140%20C192%20155%20141%20281%2058%20289%20C-5%20296%20-3%20208%2060%20219%20C136%20232%20214%20327%20294%20272%20C326%20250%20342%20206%20322%20170%22%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 78% 40%,#c6d5c8 0,transparent 45%),radial-gradient(ellipse at 75% 88%,#e7dac2,transparent 40%),#f7f5f0;color:#1c1d1a;font:16px/1.55 Inter,system-ui,sans-serif}
-header,main,footer{width:min(1100px,90%);margin:auto}
-header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:9px}
-header{padding:26px 0;border-bottom:1px solid #1c1d1a26}
-.logo{display:flex;align-items:center;gap:11px;font-size:30px;font-weight:750;letter-spacing:-1px}
-.logo,h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif}
-a{color:inherit;text-decoration:none}
-main{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding:40px 0 54px}
-small,footer,p{color:#51564e}
-small{font-size:13px}
-em{font-style:normal;color:#496650}
-h1{font-size:clamp(46px,6vw,82px);line-height:1.03;letter-spacing:-.065em;margin:23px 0}
-p{max-width:440px;font-size:19px;margin:0 0 32px}
-button{color:inherit;background:none;border:0;font:inherit;cursor:pointer}
-button:hover,a:hover{color:#496650}
-nav{justify-content:start;flex-wrap:wrap;gap:6px}
-nav button{padding:10px 14px;border:1px solid #a4baa7;border-radius:24px;font-size:14px}
-button[aria-pressed=true]{background:#526d58;color:#ffffff;border-color:transparent}
-#hint{margin:18px 0 0;font-size:15px;min-height:70px}
-aside{color:#f7f5f0;width:min(370px,100%);margin:auto;background:#141312;border:6px solid #302f2c;box-shadow:0 0 0 1px #827d75,0 25px 60px #322c2129;border-radius:42px;padding:18px;min-height:590px}
-.camera{margin:0 auto 22px;background:#050504;border-radius:30px;width:85px;height:17px}
-h2{margin:0 0 17px;letter-spacing:-1px}
-.hero{padding:20px;background:linear-gradient(135deg,#2c2d27,#1e1d1b);border:1px solid #46463f;border-radius:18px}
-strong,.row b{font-family:"JetBrains Mono",monospace;font-weight:500}strong{display:block;font-size:31px;letter-spacing:-1.4px;margin:3px 0 14px}
-progress{accent-color:#a4baa7;width:100%;height:10px;display:block;margin-bottom:8px}
-.row{border-bottom:1px solid #393832;padding:15px 0;font-size:14px}
-.row i svg{display:block;width:22px;height:22px}.row:nth-last-child(2) i{color:#e5a592}.row:last-child i{color:#adc4d5}.row i{color:#d4c4a8;font-style:normal;background:#302f2b;border-radius:12px;font-size:19px;padding:8px}
-.row span{flex:1;font-weight:600}
-.row small{display:block;font-weight:400}
-.row b{font-variant-numeric:tabular-nums}
-h3{font-size:16px;margin:23px 0 0}
-aside small{color:#c6c2b8}aside button:hover{color:#d4c4a8}aside nav{margin-top:22px;justify-content:space-between}
-aside button{font-size:11px;padding:10px 3px;border:none}
-footer{padding:24px 0;border-top:1px solid #1c1d1a26;font-size:13px;flex-wrap:wrap}
-@media(max-width:400px){aside{padding:12px}aside nav{gap:1px}.row{font-size:12px}.logo{font-size:23px}header small{font-size:11px}}@media(max-width:840px){main{grid-template-columns:1fr;gap:20px;padding:40px 0}section{max-width:530px;margin:auto}h1{font-size:clamp(44px,10vw,68px)}nav button{padding:10px;font-size:13px}p{font-size:17px}header{padding:18px 0}}
-</style>
-<header><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" aria-hidden="true" viewBox="0 0 360 360">
-<defs>
-<linearGradient id="stem" gradientUnits="userSpaceOnUse" x1="95" y1="210" x2="200" y2="10"><stop stop-color="#23353b"/><stop offset=".56" stop-color="#5e7a65"/><stop offset="1" stop-color="#99ab90"/></linearGradient>
-<linearGradient id="loop" gradientUnits="userSpaceOnUse" x1="40" y1="260" x2="309" y2="200"><stop stop-color="#23353b"/><stop offset=".49" stop-color="#5e7a65"/><stop offset="1" stop-color="#ddcaaa"/></linearGradient>
-</defs>
-
-<g fill="none" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" transform="translate(180 180) scale(1) translate(-171 -150)">
-<path stroke="url(#stem)" d="M73 214 L132 36 C144 -1 198 11 187 49 L139 194"/>
-<path stroke="url(#loop)" d="M139 194 C191 217 235 248 275 243 C354 234 337 120 258 140 C192 155 141 281 58 289 C-5 296 -3 208 60 219 C136 232 214 327 294 272 C326 250 342 206 322 170"/>
-</g></svg>ledgance</div><small>Android &nbsp; <em>● Beta</em></small></header>
-<main>
-<section>
-<small>OFFLINE EXPENSE TRACKER</small>
-<h1>Daily ledger.<br><em>Quiet balance.</em></h1>
-<p>Log everyday purchases, set money aside for bills and see what you can spend each day. Your ledger stays on your phone.</p>
-<nav aria-label="Explore the app"></nav>
-<p id="hint" aria-live="polite"></p>
-</section>
-<aside aria-label="Interactive preview using fictional data">
-<div class="camera"></div>
-<div id="screen"></div>
-<nav aria-label="Preview screens"></nav>
-</aside>
-</main>
-<footer><span>Ledgance · English &amp; العربية · No sign-up required</span><span>Interactive preview with sample data</span></footer>
-<script>
-const paths={
-'🛒':'M2 4h3l3 12h11l3-9H6 M10 20h.1 M18 20h.1 M11 10h6',
-'☕':'M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z M17 9h2a3 3 0 0 1 0 6h-2 M7 3v2m4-2v2 M2 22h17',
-'🚕':'M3 18v-6l3-7h12l3 7v6z M3 11h18 M6 15h2m8 0h2M5 18v2m14-2v2',
-'👛':'M21 9V6H5a2 2 0 0 1 0-4h12v4 M3 4v16h18v-5h-6v-5h6z',
-'📅':'M3 5h18v16H3z M7 3v4m10-4v4M3 10h18 M7 15h3',
-'🔒':'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
-'🏦':'M2 9l10-6 10 6z M5 12v6m7-6v6m7-6v6 M2 21h20',
-'✈️':'M2 14l8-5V4a2 2 0 1 1 4 0v5l8 5v2l-8-2v5l2 2v1l-4-1-4 1v-1l2-2v-5l-8 2z'
-};
-const screens=[
- ['Today','Check your daily allowance and see the purchases behind today’s total.','Spent today','AED 84.50',62,'62% of monthly budget used','Recent activity',[['🛒','Groceries','Market','−54.50'],['☕','Dining','Coffee','−12.00'],['🚕','Transport','Taxi','−18.00']]],
- ['Transactions','Find a purchase by merchant, category or tag. Split an expense or link a refund to its original entry.','Net this month','AED 3,900',62,'AED 3,100 spent of AED 5,000','Latest entries',[['🛒','Market','Groceries','−54.50'],['☕','Coffee','Dining','−12.00'],['🚕','Taxi','Transport','−18.00']]],
- ['Plan','Divide available cash by the days until payday. Bills and reserved savings come out first.','Daily allowance','AED 150',50,'AED 3,000 available for 20 days','How it adds up',[['👛','Cash and bank','Spendable accounts','6,500'],['📅','Upcoming bills','Before payday','−2,000'],['🔒','Reserved','Set aside','−1,500']]],
- ['Accounts','Track cash, bank accounts, digital wallets and cards. Transfers stay out of your spending totals.','Cash and bank','AED 6,500',80,'80% of travel savings goal reached','Balances in AED',[['👛','Cash','Everyday','500'],['🏦','Bank','Current account','6,000'],['✈️','Travel','Savings goal','800 / 1,000']]]
-];
-function selectScreen(index){
- const [name,hint,label,value,percent,caption,heading,items]=screens[index];
- document.querySelector('#hint').textContent=hint;
- document.querySelector('#screen').innerHTML=`<h2>${name}</h2><div class="hero"><small>${label}</small><strong>${value}</strong><progress aria-label="${caption}" max="100" value="${percent}"></progress><small>${caption}</small></div><h3>${heading}</h3>`+items.map(([icon,title,detail,sum])=>`<div class="row"><i aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="${paths[icon]}"/></svg></i><span>${title}<small>${detail}</small></span><b>${sum}</b></div>`).join('');
- document.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',button.textContent===name));
-}
-document.querySelectorAll('nav').forEach(nav=>screens.forEach(([name],index)=>{
- const button=document.createElement('button');
- button.textContent=name;
- button.onclick=()=>selectScreen(index);
- nav.append(button);
-}));
-selectScreen(0);
-</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ledgance · Offline expense tracker for Android</title>
+  <meta name="description" content="Explore Ledgance 0.9.1 Beta for Android. Track daily spending, budgets, bills and accounts offline, in English or Arabic.">
+  <meta name="theme-color" content="#f7f5f0">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" as="font" href="fonts/plusjakartasans.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body id="top">
+  <header class="wrap">
+    <a class="brand" href="#top"><img alt="" src="mark.svg" width="48" height="48">ledgance</a>
+    <nav aria-label="Main">
+      <a href="#tour">App tour</a>
+      <a href="#update">What’s new</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="wrap hero">
+        <div class="copy">
+          <div class="edition">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 18a11 11 0 0 1 5-9L3.6 5a.7.7 0 0 1 1.2-.7l2.5 4.1a11 11 0 0 1 9.4 0l2.5-4.1a.7.7 0 0 1 1.2.7L18 9a11 11 0 0 1 5 9zm5.5-5a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/></svg>
+            Android <span>0.9.1 Beta</span>
+          </div>
+          <h1>Daily ledger.<br><em>Quiet balance.</em></h1>
+          <p>Track daily spending, plan for bills and see what’s left until payday. Your ledger stays on your phone.</p>
+          <a class="cta" href="#tour">Explore the app <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+          <div class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12v10H6z M8 10V7a4 4 0 0 1 8 0v3"/></svg> Works offline · No sign-up</div>
+        </div>
+        <div class="pair">
+          <svg class="ribbon" viewBox="0 0 900 800" fill="none" aria-hidden="true">
+            <path d="M-40 710C340 610 505 910 744 532S800 -30 650 21 316 578 943 390"/>
+            <path d="M86 855C228 595 740 666 964 5"/>
+          </svg>
+          <button class="phone rear" data-open="calendar" aria-label="Enlarge spending calendar"><img src="screens/calendar.png" alt="" width="780" height="1688"></button>
+          <button class="phone front" data-open="today" aria-label="Enlarge Today screen"><img src="screens/today.png" alt="" width="780" height="1688" fetchpriority="high"></button>
+        </div>
+      </div>
+    </div>
+    <section id="tour" aria-labelledby="tour-title">
+      <div class="wrap tour">
+        <div>
+          <h2 id="tour-title">Inside Ledgance</h2>
+          <div class="features">
+            <div>
+              <button data-screen="today" aria-expanded="true" aria-controls="desc-today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10H3z M9 20v-7h6v7"/></svg>Today<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+              <p id="desc-today">See what you spent today and how much of your monthly budget you’ve used. Log an expense or income starting with the amount.</p>
+            </div>
+            <div>
+              <button data-screen="transactions" aria-expanded="false" aria-controls="desc-transactions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2z M9 9h6m-6 5h4"/></svg>Transactions<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+              <p id="desc-transactions" hidden>Search your history, filter by account or category, and review scanned receipts or imported rows before saving them.</p>
+            </div>
+            <div>
+              <button data-screen="plan" aria-expanded="false" aria-controls="desc-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4H4z M4 12h12v4H4z M4 19h6"/></svg>Budgets & bills<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+              <p id="desc-plan" hidden>Set limits for groceries, transport and other categories. Track savings goals and see how upcoming bills affect your balance before payday.</p>
+            </div>
+            <div>
+              <button data-screen="calendar" aria-expanded="false" aria-controls="desc-calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4z M8 3v4m8-4v4M4 10h16 M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg>Spending calendar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+              <p id="desc-calendar" hidden>Darker squares mark higher spending days. Select a date in the app to see which purchases made up the total.</p>
+            </div>
+            <div>
+              <button data-screen="accounts" aria-expanded="false" aria-controls="desc-accounts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8H5a2 2 0 0 1 0-4h13v4 M3 6v12a2 2 0 0 0 2 2h15v-5m0-4V8 M21 12h-5a2 2 0 0 0 0 4h5z"/></svg>Accounts & currencies<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+              <p id="desc-accounts" hidden>Track cash, bank accounts and savings together. View balances in your home currency and see which exchange rates still need attention.</p>
+            </div>
+            <div>
+              <button data-screen="arabic" aria-expanded="false" aria-controls="desc-arabic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11M8 3v2M5 8c1 4 3 6 7 8M12 5c-1 6-4 10-9 12 M13 21l4-11 4 11m-7-3h6"/></svg>English & Arabic<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+              <p id="desc-arabic" hidden>Switch to Arabic for a right-to-left layout. Search your transactions using Arabic or Western digits.</p>
+            </div>
+          </div>
+        </div>
+        <figure>
+          <button class="phone preview" aria-label="Open full screenshot gallery">
+            <img src="screens/today.png" width="780" height="1688" alt="Today in dark mode, showing AED 119.60 spent and 46% of the monthly budget used.">
+            <img src="screens/transactions.png" width="780" height="1688" alt="Transaction history with search and filters above sample ledger entries." hidden>
+            <img src="screens/plan.png" width="780" height="1688" alt="Plan in light mode with monthly and category budget progress." hidden>
+            <img src="screens/calendar.png" width="780" height="1688" alt="December spending heatmap with the purchases for December 14 listed below." hidden>
+            <img src="screens/accounts.png" width="780" height="1688" alt="Everyday, Cash, Rainy day and Travel accounts with balances in two currencies." hidden>
+            <img src="screens/arabic.png" width="780" height="1688" alt="The Today screen in Arabic, with right-to-left navigation and sample purchases." hidden>
+          </button>
+          <figcaption><button id="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> View full size</button> · Sample data</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="update" class="wrap notes" aria-labelledby="notes-title">
+      <div>
+        <div class="edition">Android <span>0.9.1 Beta</span></div>
+        <h2 id="notes-title">What’s new</h2>
+      </div>
+      <dl>
+        <dt>Quicker searches</dt>
+        <dd>Type a merchant name to narrow the list with each letter. Change the account or filters and Ledgance searches the new selection.</dd>
+        <dt>Smoother scrolling</dt>
+        <dd>Scroll through a busy month with fewer reloads. Ledgance reuses unchanged rows and fetches only the payments for the account you open.</dd>
+        <dt>Faster balance updates</dt>
+        <dd>Ledgance now calculates account balances in one pass. Check your net worth on a specific date and spot missing exchange rates before relying on a total.</dd>
+      </dl>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img alt="" src="mark.svg" width="36" height="36">ledgance</a>
+    <span>Android beta · English &amp; <span lang="ar" dir="rtl">العربية</span></span>
+    <a href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="caption">
+    <div class="viewer">
+      <button id="close" aria-label="Close gallery" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      <img id="full" alt="" width="780" height="1688">
+      <div class="controls">
+        <button id="prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+        <div aria-live="polite"><strong id="caption"></strong><small id="count"></small></div>
+        <button id="next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+</body>
 </html>
