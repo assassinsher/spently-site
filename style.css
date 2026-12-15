@@ -65,6 +65,12 @@ figcaption{display:flex;align-items:center;justify-content:center;gap:6px;font-s
 figcaption button{gap:6px;color:var(--pine);min-height:44px;font-weight:600}
 figcaption svg{width:16px}
 .notes{align-items:start}
+dd button{color:var(--pine);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sage);font-weight:600}
+dd button:hover{text-decoration-thickness:2px}
+@media(min-width:741px){
+  .tour figure{align-self:start;position:sticky;top:max(16px,calc(50vh - 325px))}
+  .preview{width:clamp(190px,calc(46vh - 50px),270px)}
+}
 .notes h2{margin-top:16px}
 dt{font:700 22px/1.3 var(--display);letter-spacing:-.03em;margin-bottom:10px}
 dd{color:var(--muted)}

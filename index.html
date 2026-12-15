@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Ledgance · Offline expense tracker for Android</title>
-  <meta name="description" content="Ledgance 0.9.3 Beta for Android helps you track spending offline. Log purchases, save searches and see how your week compares with the last one.">
+  <meta name="description" content="Track expenses offline with Ledgance 0.9.4 Beta for Android. Review statements, spot subscription increases and check the month’s spending by merchant.">
   <meta name="theme-color" content="#f7f5f0">
   <link rel="icon" href="mark.svg">
   <link rel="preload" as="font" href="fonts/plusjakartasans.ttf" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=094">
   <script src="gallery.js" defer></script>
 </head>
 <body id="top">
@@ -25,10 +25,10 @@
         <div class="copy">
           <div class="edition">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 18a11 11 0 0 1 5-9L3.6 5a.7.7 0 0 1 1.2-.7l2.5 4.1a11 11 0 0 1 9.4 0l2.5-4.1a.7.7 0 0 1 1.2.7L18 9a11 11 0 0 1 5 9zm5.5-5a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/></svg>
-            Android <span>0.9.3 Beta</span>
+            Android <span>0.9.4 Beta</span>
           </div>
           <h1>Daily ledger.<br><em>Quiet balance.</em></h1>
-          <p>Log a purchase from any tab. See how much you can spend each day and how your spending compares with last week. Your ledger stays on your phone.</p>
+          <p>Log a purchase, check the bills due before payday and see which shops account for a change in spending. Your ledger stays on your phone.</p>
           <a class="cta" href="#tour">Explore the app <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
           <div class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12v10H6z M8 10V7a4 4 0 0 1 8 0v3"/></svg> Works offline · No sign-up</div>
         </div>
@@ -37,8 +37,8 @@
             <path d="M-40 710C340 610 505 910 744 532S800 -30 650 21 316 578 943 390"/>
             <path d="M86 855C228 595 740 666 964 5"/>
           </svg>
-          <button class="phone rear" data-open="calendar" aria-label="Enlarge spending calendar"><img src="screens/calendar.png?v=093" alt="" width="780" height="1688"></button>
-          <button class="phone front" data-open="today" aria-label="Enlarge Today screen"><img src="screens/today.png?v=093" alt="" width="780" height="1688" fetchpriority="high"></button>
+          <button class="phone rear" data-open="calendar" aria-label="Enlarge spending calendar"><img src="screens/calendar.png?v=094" alt="" width="780" height="1688"></button>
+          <button class="phone front" data-open="today" aria-label="Enlarge Today screen"><img src="screens/today.png?v=094" alt="" width="780" height="1688" fetchpriority="high"></button>
         </div>
       </div>
     </div>
@@ -53,7 +53,7 @@
             </div>
             <div>
               <button data-screen="entry" aria-expanded="false" aria-controls="desc-entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M12 8v8m-4-4h8"/></svg>Quick entry<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
-              <p id="desc-entry" hidden>Tap the green plus from any tab and enter the amount first. Ledgance remembers your last account and puts recent and frequent categories first.</p>
+              <p id="desc-entry" hidden>Tap the green plus to enter an amount. Pin your usual purchases in Favorites, then hold the plus to open a shortcut and check the details before saving.</p>
             </div>
             <div>
               <button data-screen="transactions" aria-expanded="false" aria-controls="desc-transactions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2z M9 9h6m-6 5h4"/></svg>Transactions<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
@@ -68,6 +68,22 @@
               <p id="desc-plan" hidden>Plan divides your remaining monthly budget across the days left, including today. Check category limits, upcoming bills and income in one place.</p>
             </div>
             <div>
+              <button data-screen="bills" aria-expanded="false" aria-controls="desc-bills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4z M8 3v4m8-4v4M4 10h16 M8 15l2 2 5-5"/></svg>Bill calendar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+              <p id="desc-bills" hidden>See bills and income on the same calendar. Select a day to check what’s due, including payments you’ve moved to a new date.</p>
+            </div>
+            <div>
+              <button data-screen="subscriptions" aria-expanded="false" aria-controls="desc-subscriptions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 0 1 14-3l2 2m0-5v5h-5 M20 14a8 8 0 0 1-14 3l-2-2m0 5v-5h5"/></svg>Subscription changes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+              <p id="desc-subscriptions" hidden>Compare monthly or annual charges from the same merchant and account. A music plan that rose from AED 29.90 to AED 34.90 shows a possible AED 5 increase.</p>
+            </div>
+            <div>
+              <button data-screen="merchants" aria-expanded="false" aria-controls="desc-merchants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l2-6h14l2 6 M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0 M5 13v7h14v-7 M10 20v-5h4v5"/></svg>Merchant spending<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+              <p id="desc-merchants" hidden>Compare this month so far with the same days last month. Open a merchant to see the purchases and refunds behind the change.</p>
+            </div>
+            <div>
+              <button data-screen="review" aria-expanded="false" aria-controls="desc-review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3 M9 3h6v4H9z M8 14l3 3 5-6"/></svg>Month review<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+              <p id="desc-review" hidden>Check income, spending and what’s left. Work through five steps at your own pace. If you change a transaction, the affected month reopens for review.</p>
+            </div>
+            <div>
               <button data-screen="weekly" aria-expanded="false" aria-controls="desc-weekly"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-5h3v5zm6 0V4h3v12zm6 0V8h3v8z"/></svg>Weekly summary<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
               <p id="desc-weekly" hidden>Compare spending with the same days last week. See your daily average, top category and highest spending day. Turn on a Sunday reminder if you’d like one.</p>
             </div>
@@ -77,41 +93,45 @@
             </div>
             <div>
               <button data-screen="accounts" aria-expanded="false" aria-controls="desc-accounts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8H5a2 2 0 0 1 0-4h13v4 M3 6v12a2 2 0 0 0 2 2h15v-5m0-4V8 M21 12h-5a2 2 0 0 0 0 4h5z"/></svg>Accounts & currencies<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
-              <p id="desc-accounts" hidden>See cash and bank balances alongside what you owe on cards. Open Account tools to manage currencies, assets and debt.</p>
+              <p id="desc-accounts" hidden>Check cash, bank and card balances. If a statement differs, Ledgance can suggest one transaction or a pair that explains the gap. You choose which entries match.</p>
             </div>
           </div>
         </div>
         <figure>
           <button class="phone preview" aria-label="Open full screenshot gallery">
-            <img src="screens/today.png?v=093" width="780" height="1688" alt="Today shows AED 119.60 spent, 47% of the monthly budget used and a green plus beside Accounts.">
-            <img src="screens/entry.png?v=093" width="780" height="1688" alt="A new expense of AED 34.50 on the keypad, with shortcuts for the calculator, favorites and receipt scanner." hidden>
-            <img src="screens/transactions.png?v=093" width="780" height="1688" alt="Transactions grouped by day, with search, date shortcuts, filters and a bookmark for saved searches." hidden>
-            <img src="screens/filters.png?v=093" width="780" height="1688" alt="Filters for transaction type, account, minimum and maximum amounts, receipts and multiple categories." hidden>
-            <img src="screens/plan.png?v=093" width="780" height="1688" alt="Plan shows AED 1,688.50 left for the month, or AED 99.32 per day for 17 days, and three category limits." hidden>
-            <img src="screens/weekly.png?v=093" width="780" height="1688" alt="Weekly summary shows AED 162.25 spent, down AED 66.75 from the same days last week. Groceries leads the categories." hidden>
-            <img src="screens/calendar.png?v=093" width="780" height="1688" alt="December spending heatmap with three purchases for December 15." hidden>
-            <img src="screens/accounts.png?v=093" width="780" height="1688" alt="Cash, Everyday, Rainy day and Travel accounts with balances in dirhams and euros." hidden>
+            <img src="screens/today.png?v=094" width="780" height="1688" alt="Today shows AED 119.60 spent, 48% of the monthly budget used and a green plus beside Accounts.">
+            <img src="screens/entry.png?v=094" width="780" height="1688" alt="A new expense of AED 34.50 on the keypad, with shortcuts for the calculator, favorites and receipt scanner." hidden>
+            <img src="screens/transactions.png?v=094" width="780" height="1688" alt="Transactions grouped by day, with search, date shortcuts, filters and a bookmark for saved searches." hidden>
+            <img src="screens/filters.png?v=094" width="780" height="1688" alt="Filters for transaction type, account, minimum and maximum amounts, receipts and multiple categories." hidden>
+            <img src="screens/plan.png?v=094" width="780" height="1688" alt="Plan shows AED 1,653.60 left for the month, or AED 97.27 per day for 17 days, and three category limits." hidden>
+            <img src="screens/bills.png?v=094" width="780" height="1688" alt="December 17 shows AED 289 for home internet and AED 167.50 for electricity. A green square marks expected income on December 25." hidden>
+            <img src="screens/subscriptions.png?v=094" width="780" height="1688" alt="Two Studio Music charges one month apart show a possible AED 5 increase." hidden>
+            <img src="screens/merchants.png?v=094" width="780" height="1688" alt="Spending from December 1 to 15 compared with November 1 to 15. Olive Café has the largest change at AED 221.85." hidden>
+            <img src="screens/review.png?v=094" width="780" height="1688" alt="December income of AED 7,800 and spending of AED 1,546.40 leave AED 6,253.60. Two of five checks are complete." hidden>
+            <img src="screens/weekly.png?v=094" width="780" height="1688" alt="Weekly summary shows AED 162.25 spent, down AED 66.75 from the same days last week. Groceries leads the categories." hidden>
+            <img src="screens/calendar.png?v=094" width="780" height="1688" alt="December spending heatmap with three purchases for December 15." hidden>
+            <img src="screens/accounts.png?v=094" width="780" height="1688" alt="Cash, Everyday, Rainy day and Travel accounts with balances in dirhams and euros." hidden>
           </button>
-          <figcaption><button id="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> View full size</button> · 0.9.3 screens with sample data</figcaption>
+          <figcaption><button id="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> View full size</button> · 0.9.4 screens with sample data</figcaption>
         </figure>
       </div>
     </section>
     <section id="update" class="wrap notes" aria-labelledby="notes-title">
       <div>
-        <div class="edition">Android <span>0.9.3 Beta</span></div>
+        <div class="edition">Android <span>0.9.4 Beta</span></div>
         <h2 id="notes-title">What’s new</h2>
       </div>
       <dl>
-        <dt>Pick up where you left off</dt>
-        <dd>Tap + beside Accounts to start a transaction or resume a draft. Ledgance can suggest a category from past purchases at the same shop. Check the details before you save.</dd>
-        <dt>Log a repeat purchase</dt>
-        <dd>Swipe right on yesterday’s coffee and choose today’s amount. After saving, you can undo the entry. The confirmation normally closes after six seconds. Tap × to dismiss it sooner.</dd>
-        <dt>Find last month’s receipts</dt>
-        <dd>Jump to a month, pick your categories and select With receipts only. Save the filters for next time. For a quicker check, choose Today or Yesterday.</dd>
-        <dt>See what’s left per day</dt>
-        <dd>With AED 1,688.50 left and 17 days to go, Plan shows AED 99.32 per day. Open the weekly summary to see where you spent the most and how that compares with last week.</dd>
-        <dt>Keep balances private</dt>
-        <dd>Search Settings for “privacy” and turn on Hide amounts on open. Your figures stay hidden when you return to the app until you tap the eye on Today.</dd>
+        <dt>Check a statement before you import it</dt>
+        <dd>Choose a CSV or TSV file, see why a row looks like a duplicate and preview how your selection will change the account balance. Import history lets you undo an unchanged batch even after restarting the app.</dd>
+        <dt>Find the difference in a balance</dt>
+        <dd>When a statement doesn’t match your ledger, check the suggested transactions in Accounts. Nothing is marked as matched until you confirm it.</dd>
+        <dt>See what’s due and what went up</dt>
+        <dd>The <button data-open="bills">bill calendar</button> shows upcoming payments and income together. Open <button data-open="subscriptions">subscription changes</button> to compare a renewal with the previous charge.</dd>
+        <dt>Review the month</dt>
+        <dd>Start with <button data-open="merchants">merchant spending</button> to see where spending changed most. Then use the <button data-open="review">five-step checklist</button> to review transactions, balances, recurring payments, spending and your backup.</dd>
+        <dt>Keep everyday tasks close</dt>
+        <dd>Pin favorites and hold the green plus to reuse them. In Settings, choose a local backup reminder every 7, 14 or 30 days. You decide when and where to save the file.</dd>
       </dl>
     </section>
   </main>
