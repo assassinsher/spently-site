@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Ledgance · Offline expense tracker for Android</title>
-  <meta name="description" content="Track expenses offline with Ledgance 0.9.4 Beta for Android. Review statements, spot subscription increases and check the month’s spending by merchant.">
+  <meta name="description" content="Track expenses offline with Ledgance 0.9.5 Beta for Android. Browse a long transaction history, verify backups and compare balances before you restore.">
   <meta name="theme-color" content="#f7f5f0">
   <link rel="icon" href="mark.svg">
   <link rel="preload" as="font" href="fonts/plusjakartasans.ttf" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=094b">
+  <link rel="stylesheet" href="style.css?v=095">
   <script src="gallery.js" defer></script>
 </head>
 <body id="top">
@@ -26,23 +26,23 @@
         <div class="copy">
           <div class="edition">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 18a11 11 0 0 1 5-9L3.6 5a.7.7 0 0 1 1.2-.7l2.5 4.1a11 11 0 0 1 9.4 0l2.5-4.1a.7.7 0 0 1 1.2.7L18 9a11 11 0 0 1 5 9zm5.5-5a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/></svg>
-            Android <span>0.9.4 Beta</span>
+            Android <span>0.9.5 Beta</span>
           </div>
           <h1>Daily ledger.<br><em>Quiet balance.</em></h1>
-          <p>Track purchases, plan for bills and see where you spent more this month. Ledgance works offline, with no sign-up.</p>
+          <p>Log a purchase, check what’s left this month and keep a backup you can verify. Ledgance works offline, with no sign-up.</p>
           <div class="actions">
-            <a class="cta" href="https://github.com/assassinsher/spently-site/releases/download/v0.9.4-beta/Ledgance-0.9.4-beta.apk" type="application/vnd.android.package-archive" aria-describedby="apk-info">Download APK <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+            <a class="cta" href="https://github.com/assassinsher/spently-site/releases/download/v0.9.5-beta/Ledgance-0.9.5-beta.apk" type="application/vnd.android.package-archive" aria-describedby="apk-info">Download APK <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
             <a class="guide" href="#install">Install guide</a>
           </div>
-          <div class="file-info" id="apk-info">Android 7.0+ · 102.5 MB · Separate beta app</div>
+          <div class="file-info" id="apk-info">Android 7.0+ · 102.7 MB · Build 11</div>
         </div>
         <div class="pair">
           <svg class="ribbon" viewBox="0 0 900 800" fill="none" aria-hidden="true">
             <path d="M-40 710C340 610 505 910 744 532S800 -30 650 21 316 578 943 390"/>
             <path d="M86 855C228 595 740 666 964 5"/>
           </svg>
-          <button class="phone rear" data-open="calendar" aria-label="Enlarge spending calendar"><img src="screens/calendar.png?v=094" alt="" width="780" height="1688"></button>
-          <button class="phone front" data-open="today" aria-label="Enlarge Today screen"><img src="screens/today.png?v=094" alt="" width="780" height="1688" fetchpriority="high"></button>
+          <button class="phone rear" data-open="calendar" aria-label="Enlarge spending calendar"><img src="screens/calendar.png?v=095" alt="" width="780" height="1688"></button>
+          <button class="phone front" data-open="today" aria-label="Enlarge Today screen"><img src="screens/today.png?v=095" alt="" width="780" height="1688" fetchpriority="high"></button>
         </div>
       </div>
     </div>
@@ -61,7 +61,7 @@
             </div>
             <div>
               <button data-screen="transactions" aria-expanded="false" aria-controls="desc-transactions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2z M9 9h6m-6 5h4"/></svg>Transactions<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
-              <p id="desc-transactions" hidden>Swipe right to review a copy of a purchase dated today. Swipe left to edit or delete, or tap the transaction to see your options.</p>
+              <p id="desc-transactions" hidden>Scroll back through older purchases as they load. Search the entire book or swipe left to edit an entry.</p>
             </div>
             <div>
               <button data-screen="filters" aria-expanded="false" aria-controls="desc-filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m4 0h11M3 17h11m4 0h3 M8 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4 M16 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg>Saved filters<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
@@ -99,64 +99,74 @@
               <button data-screen="accounts" aria-expanded="false" aria-controls="desc-accounts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8H5a2 2 0 0 1 0-4h13v4 M3 6v12a2 2 0 0 0 2 2h15v-5m0-4V8 M21 12h-5a2 2 0 0 0 0 4h5z"/></svg>Accounts & currencies<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
               <p id="desc-accounts" hidden>Check cash, bank and card balances. If a statement differs, Ledgance can suggest one transaction or a pair that explains the gap. You choose which entries match.</p>
             </div>
+            <div>
+              <button data-screen="verify" aria-expanded="false" aria-controls="desc-verify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 4 8 8 10 4-2 8-6 8-10V6z M8.5 12l2.5 2.5 5-5"/></svg>Verify a backup<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+              <p id="desc-verify" hidden>Select a saved file to check its balance, accounts, transactions and receipts. Verification leaves your current book untouched.</p>
+            </div>
+            <div>
+              <button data-screen="restore" aria-expanded="false" aria-controls="desc-restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>Restore preview<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+              <p id="desc-restore" hidden>Compare your book with the saved file. Keep the safety copy selected to save the current book with a passphrase before restoring.</p>
+            </div>
           </div>
         </div>
         <figure>
           <button class="phone preview" aria-label="Open full screenshot gallery">
-            <img src="screens/today.png?v=094" width="780" height="1688" alt="Today shows AED 119.60 spent, 48% of the monthly budget used and a green plus beside Accounts.">
-            <img src="screens/entry.png?v=094" width="780" height="1688" alt="A new expense of AED 34.50 on the keypad, with shortcuts for the calculator, favorites and receipt scanner." loading="lazy" decoding="async" hidden>
-            <img src="screens/transactions.png?v=094" width="780" height="1688" alt="Transactions grouped by day, with search, date shortcuts, filters and a bookmark for saved searches." loading="lazy" decoding="async" hidden>
-            <img src="screens/filters.png?v=094" width="780" height="1688" alt="Filters for transaction type, account, minimum and maximum amounts, receipts and multiple categories." loading="lazy" decoding="async" hidden>
-            <img src="screens/plan.png?v=094" width="780" height="1688" alt="Plan shows AED 1,653.60 left for the month, or AED 97.27 per day for 17 days, and three category limits." loading="lazy" decoding="async" hidden>
-            <img src="screens/bills.png?v=094" width="780" height="1688" alt="December 17 shows AED 289 for home internet and AED 167.50 for electricity. A green square marks expected income on December 25." loading="lazy" decoding="async" hidden>
-            <img src="screens/subscriptions.png?v=094" width="780" height="1688" alt="Two Studio Music charges one month apart show a possible AED 5 increase." loading="lazy" decoding="async" hidden>
-            <img src="screens/merchants.png?v=094" width="780" height="1688" alt="Spending from December 1 to 15 compared with November 1 to 15. Olive Café has the largest change at AED 221.85." loading="lazy" decoding="async" hidden>
-            <img src="screens/review.png?v=094" width="780" height="1688" alt="December income of AED 7,800 and spending of AED 1,546.40 leave AED 6,253.60. Two of five checks are complete." loading="lazy" decoding="async" hidden>
-            <img src="screens/weekly.png?v=094" width="780" height="1688" alt="Weekly summary shows AED 162.25 spent, down AED 66.75 from the same days last week. Groceries leads the categories." loading="lazy" decoding="async" hidden>
-            <img src="screens/calendar.png?v=094" width="780" height="1688" alt="December spending heatmap with three purchases for December 15." loading="lazy" decoding="async" hidden>
-            <img src="screens/accounts.png?v=094" width="780" height="1688" alt="Cash, Everyday, Rainy day and Travel accounts with balances in dirhams and euros." loading="lazy" decoding="async" hidden>
+            <img src="screens/today.png?v=095" width="780" height="1688" alt="Today shows AED 119.60 spent, 48% of the monthly budget used and a green plus beside Accounts.">
+            <img src="screens/entry.png?v=095" width="780" height="1688" alt="A new expense of AED 34.50 on the keypad, with shortcuts for the calculator, favorites and receipt scanner." loading="lazy" decoding="async" hidden>
+            <img src="screens/transactions.png?v=095" width="780" height="1688" alt="Transactions grouped by day, with search, date shortcuts, filters and a bookmark for saved searches." loading="lazy" decoding="async" hidden>
+            <img src="screens/filters.png?v=095" width="780" height="1688" alt="Filters for transaction type, account, minimum and maximum amounts, receipts and multiple categories." loading="lazy" decoding="async" hidden>
+            <img src="screens/plan.png?v=095" width="780" height="1688" alt="Plan shows AED 1,653.60 left for the month, or AED 103.35 per day for 16 days, and three category limits." loading="lazy" decoding="async" hidden>
+            <img src="screens/bills.png?v=095" width="780" height="1688" alt="December 17 shows AED 289 for home internet and AED 167.50 for electricity. A green square marks expected income on December 25." loading="lazy" decoding="async" hidden>
+            <img src="screens/subscriptions.png?v=095" width="780" height="1688" alt="Two Studio Music charges one month apart show a possible AED 5 increase." loading="lazy" decoding="async" hidden>
+            <img src="screens/merchants.png?v=095" width="780" height="1688" alt="Spending from December 1 to 16 compared with November 1 to 16. Olive Café has the largest change at AED 221.85." loading="lazy" decoding="async" hidden>
+            <img src="screens/review.png?v=095" width="780" height="1688" alt="December income of AED 7,800 and spending of AED 1,546.40 leave AED 6,253.60. Two of five checks are complete." loading="lazy" decoding="async" hidden>
+            <img src="screens/weekly.png?v=095" width="780" height="1688" alt="Weekly summary shows AED 162.25 spent, down AED 211.75 from the same days last week. Groceries leads the categories." loading="lazy" decoding="async" hidden>
+            <img src="screens/calendar.png?v=095" width="780" height="1688" alt="December spending heatmap with three purchases for December 16." loading="lazy" decoding="async" hidden>
+            <img src="screens/accounts.png?v=095" width="780" height="1688" alt="Cash, Everyday, Rainy day and Travel accounts with balances in dirhams and euros." loading="lazy" decoding="async" hidden>
+            <img src="screens/verify.png?v=095" width="780" height="1688" alt="A verified protected backup with four accounts, 22 transactions and three receipts." loading="lazy" decoding="async" hidden>
+            <img src="screens/restore.png?v=095" width="780" height="1688" alt="Personal has 25 transactions and the backup has 22. Save a protected safety copy first is checked." loading="lazy" decoding="async" hidden>
           </button>
-          <figcaption><button id="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> View full size</button> · 0.9.4 screens with sample data</figcaption>
+          <figcaption><button id="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> View full size</button> · 0.9.5 screens with sample data</figcaption>
         </figure>
       </div>
     </section>
     <section id="update" class="wrap notes" aria-labelledby="notes-title">
       <div>
-        <div class="edition">Android <span>0.9.4 Beta</span></div>
+        <div class="edition">Android <span>0.9.5 Beta</span></div>
         <h2 id="notes-title">What’s new</h2>
       </div>
       <dl>
-        <dt>Check a statement before you import it</dt>
-        <dd>Choose a CSV or TSV file, see why a row looks like a duplicate and preview how your selection will change the account balance. Import history lets you undo an unchanged batch even after restarting the app.</dd>
-        <dt>Find the difference in a balance</dt>
-        <dd>When a statement doesn’t match your ledger, check the suggested transactions in Accounts. Nothing is marked as matched until you confirm it.</dd>
-        <dt>See what’s due and what went up</dt>
-        <dd>The <button data-open="bills">bill calendar</button> shows upcoming payments and income together. Open <button data-open="subscriptions">subscription changes</button> to compare a renewal with the previous charge.</dd>
-        <dt>Review the month</dt>
-        <dd>Start with <button data-open="merchants">merchant spending</button> to see where spending changed most. Then use the <button data-open="review">five-step checklist</button> to review transactions, balances, recurring payments, spending and your backup.</dd>
-        <dt>Keep everyday tasks close</dt>
-        <dd>Pin favorites and hold the green plus to reuse them. In Settings, choose a local backup reminder every 7, 14 or 30 days. You decide when and where to save the file.</dd>
+        <dt>Get to today’s spending sooner</dt>
+        <dd><button data-open="today">Today</button> opens with your latest activity and the full day’s totals. Even on busy days, Ledgance only needs a few entries to fill the screen.</dd>
+        <dt>Scroll through a longer history</dt>
+        <dd><button data-open="transactions">Transactions</button> loads older entries in batches as you scroll. Search, filters and bulk edits still cover the whole book.</dd>
+        <dt>Check your last backup</dt>
+        <dd>Open Settings → Backups to see when you last saved this book, how large the file is, how many receipts it contains and whether you’ve verified it.</dd>
+        <dt>Verify a file before you need it</dt>
+        <dd>Choose <button data-open="verify">Verify a backup</button> and open the saved file. Ledgance checks it in a temporary ledger and shows what’s inside. Your current book stays unchanged.</dd>
+        <dt>Compare before replacing a book</dt>
+        <dd>The <button data-open="restore">restore preview</button> shows both balances and the number of accounts, transactions and receipts. A protected safety copy is selected by default. If you cancel that copy or it fails, the restore stops.</dd>
       </dl>
     </section>
     <section class="install" id="install" aria-labelledby="install-title">
       <div class="wrap notes">
         <div>
-          <div class="edition">Android <span>0.9.4 Beta</span></div>
+          <div class="edition">Android <span>0.9.5 Beta</span></div>
           <h2 id="install-title">Install Ledgance</h2>
-          <a class="cta" href="https://github.com/assassinsher/spently-site/releases/download/v0.9.4-beta/Ledgance-0.9.4-beta.apk" type="application/vnd.android.package-archive" aria-describedby="apk-info">Download APK <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-          <div class="file-info">Android 7.0+ · 102.5 MB</div>
+          <a class="cta" href="https://github.com/assassinsher/spently-site/releases/download/v0.9.5-beta/Ledgance-0.9.5-beta.apk" type="application/vnd.android.package-archive" aria-describedby="apk-info">Download APK <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+          <div class="file-info">Android 7.0+ · 102.7 MB</div>
         </div>
         <div class="instructions">
-          <p>This beta installs as a separate app with an empty ledger. You can keep your current copy and its data. Try a few sample entries first.</p>
+          <p>Already using 0.9.4 from this website? Back up each book in Settings first. Keep the app installed and choose <strong>Update</strong> when Android prompts you.</p>
           <ol>
             <li>Download the APK on your Android phone.</li>
-            <li>Open <strong>Ledgance-0.9.4-beta.apk</strong> in Downloads and tap <strong>Install</strong>. If Android asks for permission, follow the prompts only if you trust the download.</li>
-            <li>Open Ledgance and choose your country and currency. Save a backup before removing the app.</li>
+            <li>Open <strong>Ledgance-0.9.5-beta.apk</strong> in Downloads. Tap <strong>Install</strong> for a new copy or <strong>Update</strong> for an existing one. Allow installation only if you trust the source.</li>
+            <li>If you’re new, choose your country and currency. If you updated, check your balances. The website beta stores its own data separately from development builds.</li>
           </ol>
           <details>
             <summary>Verify the download</summary>
-            <p>Compare the file’s SHA-256 checksum with the value below or check the <a href="https://github.com/assassinsher/spently-site/releases/tag/v0.9.4-beta">GitHub release</a>.</p>
-            <code dir="ltr">362ae84454a5d1f751f98e68a33107c24c3e41dae5d5777aaef6d9582703f698</code>
+            <p>Compare the file’s SHA-256 checksum with the value below or check the <a href="https://github.com/assassinsher/spently-site/releases/tag/v0.9.5-beta">GitHub release</a>.</p>
+            <code dir="ltr">e9003a8f59111b0cf7d3272dab63fe021e9109d73602a51dd706a845c9a54ca7</code>
             <p>Package ID <code>app.ledgance.beta</code></p>
           </details>
         </div>
